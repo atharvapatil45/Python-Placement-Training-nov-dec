@@ -1,6 +1,6 @@
 #Inheritance
 
-'''import math 
+import math 
 
 class Shape(): #parent class
     def calc_area():
@@ -25,7 +25,7 @@ c_area = round(c1.calc_area(),2)
 c_peri = c1.calc_peri()
 
 print("Area of a circle = ",c_area)
-print("Perimeter of a circle = ",c_peri)'''
+print("Perimeter of a circle = ",c_peri)
 
 
 # Animal - parent
