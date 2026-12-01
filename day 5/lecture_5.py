@@ -32,6 +32,8 @@ print("Perimeter of a circle = ",c_peri)
 # Dog - getName()
 #         getNoOfLegs()
 
+#single inheritance
+
 class Animal():
 
     def getName(self):
@@ -60,3 +62,4 @@ d_legs = n.getNoOfLegs(legs)
 
 print("Name of dog is: ",d_name)
 print("Number of legs: ",d_legs)
+
