@@ -1,25 +1,27 @@
 #Object oriented p -class functions
-# class Person:
-#     det = "Comp"
+class Person:
+    det = "Comp"
 
-#     def __init__(self,name,age):
-#         self.name = name
-#         self.age = age
+    def __init__(self,name,age):
+        self.name = name
+        self.age = age
 
-#     def getAge(self):
-#         return self.age 
+    def getAge(self):
+        return self.age 
 
-# p1 = Person("Jhon",10)
-# p_name = p1.name
-# print("Name: ",p_name)
+p1 = Person("Jhon",10)
+p_name = p1.name
+print("Name: ",p_name)
 
-# p_age = p1.getAge()
-# print("Age: ",p_age)
+p_age = p1.getAge()
+print("Age: ",p_age)
 
-# p_dept = p1.dept
-# print("Dept = ",p_dept)
+p_dept = p1.dept
+print("Dept = ",p_dept)
 
-'''import math as m
+
+#area of circle
+import math as m
 class Circle:
     pi = 3.14
 
@@ -56,8 +58,10 @@ we = Course_info("Web computing", "1 month")
 
 print(py.showInfo())
 print(ja.showInfo())
-print(we.showInfo())'''
+print(we.showInfo())
 
+
+#banking
 class Bank:
     def __init__(self, ac_no, bal):
         self.ac_no = ac_no
