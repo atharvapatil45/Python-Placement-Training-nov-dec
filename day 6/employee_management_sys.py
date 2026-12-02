@@ -1,4 +1,4 @@
-'''class Employee():
+class Employee():
     def __init__(self,name,emp_id, experience,):
         self.name = name
         self.emp_id = emp_id
@@ -51,7 +51,7 @@ def main():
     
 
 if __name__ == "__main__":
-    main()'''
+    main()
 
 
 #using while loop
