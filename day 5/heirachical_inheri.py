@@ -86,11 +86,16 @@ class StudentManagementSystem():
                 student.display()
                 return student
 
+
+
 def main():
     system = StudentManagementSystem()
     system.add_student("Atharva",31,100)
+    system.add_student("Sidd", 38, 95)
+    system.add_student("john",22, 78)
     # system.display_students()
-    system.find_student(36)
+    system.find_student(int(input(f"Enter a roll no: ")))
 
 if __name__ == "__main__":
     main()
+
