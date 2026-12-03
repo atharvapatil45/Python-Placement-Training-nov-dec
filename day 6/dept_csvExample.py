@@ -48,36 +48,36 @@ try:
 
     if connection.is_connected():
         cursor = connection.cursor()
-        #query = "UPDATE employees SET LastName = 'Mokal' where FirstName = 'Atharva' "
-        # Parent_query = "DELETE from employee_project  where EmployeeID = 1"
-        # cursor.execute(Parent_query)
-        # connection.commit()
-        # c_query = "DELETE from employees where FirstName = 'Rahul'"
-        # cursor.execute(c_query)
-        # connection.commit()
+        query = "UPDATE employees SET LastName = 'Mokal' where FirstName = 'Atharva' "
+        Parent_query = "DELETE from employee_project  where EmployeeID = 1"
+        cursor.execute(Parent_query)
+        connection.commit()
+        c_query = "DELETE from employees where FirstName = 'Rahul'"
+        cursor.execute(c_query)
+        connection.commit()
 
-        # cursor.execute("SELECT *  from departments")
-        # myresult = cursor.fetchall()
-        # for data in myresult:
-        #     print(data)
+        cursor.execute("SELECT *  from departments")
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
 
-        # cursor.execute("SELECT *  from departments where location ='Delhi'")
-        # myresult = cursor.fetchall()
-        # for data in myresult:
-        #     print(data)
+        cursor.execute("SELECT *  from departments where location ='Delhi'")
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
 
-        # cursor.execute("Select * from employees order by firstname")
-        # myresult = cursor.fetchall()
-        # for data in myresult:
-        #     print(data)
+        cursor.execute("Select * from employees order by firstname")
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
 
-        # cursor.execute("""SELECT e.FirstName, ep.EmployeeID
-        #                 FROM employees e
-        #                 INNER JOIN Employee_Project ep
-        #                 ON e.EmployeeID = ep.EmployeeID""")
-        # myresult = cursor.fetchall()
-        # for data in myresult:
-        #     print(data)
+        cursor.execute("""SELECT e.FirstName, ep.EmployeeID
+                        FROM employees e
+                        INNER JOIN Employee_Project ep
+                        ON e.EmployeeID = ep.EmployeeID""")
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
         
 
 
