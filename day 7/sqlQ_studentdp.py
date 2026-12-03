@@ -42,6 +42,13 @@ try:
         for data in myresult:
             print(data)
 
+#order by
+        cursor.execute("Select * from students order by student_name")
+        myresult = cursor.fetchall()
+        for data in myresult:
+            print(data)
+
+
 #joins 
         cursor.execute("""SELECT s.student_name, d.dept_name
                     FROM students s
