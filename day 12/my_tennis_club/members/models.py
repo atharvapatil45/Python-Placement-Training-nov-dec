@@ -7,3 +7,5 @@ class Member(models.Model):
     lastname=models.CharField(max_length=255)
 
 # Create your models here.
+def __str__(self):
+    return f"{self.firstname} {self.laastname}"
