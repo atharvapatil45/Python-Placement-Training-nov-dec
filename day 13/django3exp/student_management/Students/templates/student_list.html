@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List</title>
+</head>
+<body>
+<h1>Students List</h1>
+<a href="/students/add/">
+    Add New Student
+</a>
+
+{% for student in students %}
+    <p>
+        <a href="{% url 'student_detail' student.id %}">
+            {{ student.name }}
+        </a>
+    </p>
+{% endfor %}
+</body>
+</html>
