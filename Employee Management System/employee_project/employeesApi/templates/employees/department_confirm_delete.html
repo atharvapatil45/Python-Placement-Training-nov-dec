@@ -1,0 +1,29 @@
+{% extends "employees/base.html" %}
+
+{% block title %}Delete Department | Employee Management System{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'department-list' %}">&larr; Back to Departments</a>
+</div>
+
+<section class="form-card card confirm-card">
+    <div class="form-header">
+        <h1 class="page-title text-danger">Delete Department</h1>
+        <p class="page-subtitle">Are you sure you want to delete <strong>{{ department.name }}</strong>?</p>
+    </div>
+
+    {% if employee_count > 0 %}
+        <div class="alert alert-warning">
+            Warning: Deleting this department will also permanently delete
+            <strong>{{ employee_count }}</strong> assigned employee{{ employee_count|pluralize }}.
+        </div>
+    {% endif %}
+
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+        <a class="btn btn-ghost" href="{% url 'department-list' %}">Cancel</a>
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    </form>
+</section>
+{% endblock %}

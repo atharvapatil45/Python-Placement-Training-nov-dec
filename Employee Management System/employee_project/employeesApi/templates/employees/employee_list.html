@@ -1,0 +1,124 @@
+{% extends "employees/base.html" %}
+
+{% block title %}Employees | Employee Management System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1 class="page-title">Employees</h1>
+        <p class="page-subtitle">Manage your workforce directory, department assignments, and salaries.</p>
+    </div>
+    <div class="header-actions">
+        <a class="btn btn-secondary" href="{% url 'department-create' %}">+ Add Department</a>
+        <a class="btn btn-primary" href="{% url 'employee-create' %}">+ Add Employee</a>
+    </div>
+</section>
+
+<section class="kpi-grid" aria-label="Summary metrics">
+    <article class="kpi-card">
+        <span class="kpi-label">Total Employees</span>
+        <strong class="kpi-value">{{ overall_employee_count }}</strong>
+    </article>
+    <article class="kpi-card">
+        <span class="kpi-label">Departments</span>
+        <strong class="kpi-value">{{ total_departments }}</strong>
+    </article>
+    <article class="kpi-card">
+        <span class="kpi-label">Total Payroll</span>
+        <strong class="kpi-value">${{ total_payroll|floatformat:2 }}</strong>
+    </article>
+</section>
+
+<section class="card">
+    <form method="get" class="filter-bar" role="search">
+        <div class="filter-field filter-search">
+            <label for="search-input" class="sr-only">Search employees</label>
+            <input
+                id="search-input"
+                type="text"
+                name="q"
+                value="{{ search_query }}"
+                class="form-control"
+                placeholder="Search by name, email, or department..."
+            >
+        </div>
+        <div class="filter-field filter-select">
+            <label for="department-filter" class="sr-only">Filter by department</label>
+            <select id="department-filter" name="department" class="form-control">
+                <option value="">All Departments</option>
+                {% for dept in departments %}
+                    <option value="{{ dept.id }}" {% if selected_department == dept.id|stringformat:'s' %}selected{% endif %}>
+                        {{ dept.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Filter</button>
+            {% if search_query or selected_department %}
+                <a class="btn btn-ghost" href="{% url 'employee-list' %}">Clear</a>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if employees %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th class="text-right">Salary</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for employee in employees %}
+                        <tr>
+                            <td class="cell-muted">#{{ employee.id }}</td>
+                            <td class="cell-strong">{{ employee.name }}</td>
+                            <td>
+                                <a class="email-link" href="mailto:{{ employee.email }}">{{ employee.email }}</a>
+                            </td>
+                            <td>
+                                <span class="badge">{{ employee.department.name }}</span>
+                            </td>
+                            <td class="text-right cell-mono">${{ employee.salary|floatformat:2 }}</td>
+                            <td class="text-right">
+                                <div class="row-actions">
+                                    <a class="btn btn-sm btn-secondary" href="{% url 'employee-update' employee.pk %}">Edit</a>
+                                    <a class="btn btn-sm btn-danger-outline" href="{% url 'employee-delete' employee.pk %}">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if search_query or selected_department %}
+            <div class="table-footer">
+                <span>Showing {{ employees|length }} matching employee{{ employees|length|pluralize }}</span>
+                <span>Filtered Payroll: <strong>${{ filtered_payroll|floatformat:2 }}</strong></span>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            {% if search_query or selected_department %}
+                <h2>No matching employees found</h2>
+                <p>Try adjusting your search keywords or clearing the department filter.</p>
+                <a class="btn btn-secondary" href="{% url 'employee-list' %}">Reset Filters</a>
+            {% elif total_departments == 0 %}
+                <h2>Start by adding a department</h2>
+                <p>Create at least one department first, then add your first employee.</p>
+                <a class="btn btn-primary" href="{% url 'department-create' %}">+ Add Department</a>
+            {% else %}
+                <h2>No employees yet</h2>
+                <p>Add your first employee to start building the directory.</p>
+                <a class="btn btn-primary" href="{% url 'employee-create' %}">+ Add Employee</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

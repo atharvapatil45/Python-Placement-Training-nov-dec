@@ -1,0 +1,58 @@
+{% extends "employees/base.html" %}
+
+{% block title %}Departments | Employee Management System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1 class="page-title">Departments</h1>
+        <p class="page-subtitle">Organize teams and view headcount across departments.</p>
+    </div>
+    <div class="header-actions">
+        <a class="btn btn-secondary" href="{% url 'employee-list' %}">View Employees</a>
+        <a class="btn btn-primary" href="{% url 'department-create' %}">+ Add Department</a>
+    </div>
+</section>
+
+<section class="card">
+    {% if departments %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Employees</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for department in departments %}
+                        <tr>
+                            <td class="cell-muted">#{{ department.id }}</td>
+                            <td class="cell-strong">{{ department.name }}</td>
+                            <td>
+                                <a class="badge badge-link" href="{% url 'employee-list' %}?department={{ department.id }}">
+                                    {{ department.employee_count }} employee{{ department.employee_count|pluralize }}
+                                </a>
+                            </td>
+                            <td class="text-right">
+                                <div class="row-actions">
+                                    <a class="btn btn-sm btn-secondary" href="{% url 'department-update' department.pk %}">Edit</a>
+                                    <a class="btn btn-sm btn-danger-outline" href="{% url 'department-delete' department.pk %}">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No departments yet</h2>
+            <p>Create your first department to start assigning employees.</p>
+            <a class="btn btn-primary" href="{% url 'department-create' %}">+ Add Department</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Employee Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'employees/css/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="{% url 'employee-list' %}">
+                <span class="brand-badge">EMS</span>
+                <span class="brand-text">Employee Management</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a class="nav-link {% if request.resolver_match.url_name|slice:':8' == 'employee' %}active{% endif %}" href="{% url 'employee-list' %}">Employees</a>
+                <a class="nav-link {% if request.resolver_match.url_name|slice:':10' == 'department' %}active{% endif %}" href="{% url 'department-list' %}">Departments</a>
+                <a class="nav-link" href="/api/">REST API</a>
+                <a class="nav-link" href="/admin/">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% if messages %}
+            <div class="messages" role="status" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Employee Management System</span>
+            <span>Django + DRF + MySQL</span>
+        </div>
+    </footer>
+</body>
+</html>
