@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if member %}Edit Member{% else %}Add Member{% endif %}</title>
+</head>
+<body>
+    <h1>{% if member %}Edit Member: {{ member.full_name }}{% else %}Add New Member{% endif %}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% if member %}Update Member{% else %}Save Member{% endif %}</button>
+        <a href="{% url 'member-list' %}">Cancel</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ member.full_name }} - Member Details</title>
+</head>
+<body>
+    <h1>{{ member.full_name }}</h1>
+
+    <ul>
+        <li><strong>ID:</strong> {{ member.id }}</li>
+        <li><strong>Email:</strong> {{ member.email }}</li>
+        <li><strong>Phone:</strong> {{ member.phone }}</li>
+        <li><strong>Membership Plan:</strong> {{ member.plan }}</li>
+        <li><strong>Status:</strong> {{ member.status }}</li>
+        <li><strong>Join Date:</strong> {{ member.join_date }}</li>
+    </ul>
+
+    <p>
+        <a href="{% url 'member-update' member.pk %}">Edit</a> |
+        <a href="{% url 'member-delete' member.pk %}">Delete</a> |
+        <a href="{% url 'member-list' %}">Back to Members</a>
+    </p>
+</body>
+</html>
