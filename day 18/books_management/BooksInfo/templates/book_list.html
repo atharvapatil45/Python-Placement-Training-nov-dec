@@ -1,0 +1,69 @@
+
+{% extends "BooksInfo/base.html" %}
+
+{% block content %}
+<style>
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat { background: #1e293b; padding: 14px; border-radius: 10px; animation: fadeUp 0.45s ease; }
+    .stat span { font-size: 0.78rem; color: #94a3b8; }
+    .stat h3 { color: #38bdf8; font-size: 1.35rem; margin-top: 4px; }
+
+    .filter { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter input { flex: 2; }
+    .filter select { flex: 1; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+        background: #1e293b; padding: 16px; border-radius: 12px; border: 1px solid #334155;
+        transition: transform 0.25s, border-color 0.25s; animation: fadeUp 0.5s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: #38bdf8; }
+    .card p { color: #94a3b8; font-size: 0.9rem; margin-top: 6px; }
+    .footer {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-top: 14px; padding-top: 10px; border-top: 1px solid #334155;
+    }
+    .price { color: #10b981; font-weight: 700; font-size: 1.15rem; }
+</style>
+
+<!-- SQL Aggregations -->
+<div class="stats">
+    <div class="stat"><span>TOTAL BOOKS</span><h3>{{ stats.total_books|default:0 }}</h3></div>
+    <div class="stat"><span>TOTAL VALUE</span><h3>₹{{ stats.total_value|default:0 }}</h3></div>
+    <div class="stat"><span>AVERAGE PRICE</span><h3>₹{{ stats.avg_price|floatformat:0|default:0 }}</h3></div>
+    <div class="stat"><span>MAX / MIN</span><h3>₹{{ stats.max_price|default:0 }} / ₹{{ stats.min_price|default:0 }}</h3></div>
+</div>
+
+<!-- Search & Sort -->
+<form method="GET" class="filter">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search book, author, publisher...">
+    <select name="sort" onchange="this.form.submit()">
+        <option value="-id" {% if sort_by == "-id" %}selected{% endif %}>Newest First</option>
+        <option value="price" {% if sort_by == "price" %}selected{% endif %}>Price: Low to High</option>
+        <option value="-price" {% if sort_by == "-price" %}selected{% endif %}>Price: High to Low</option>
+        <option value="-publishing_yr" {% if sort_by == "-publishing_yr" %}selected{% endif %}>Latest Year</option>
+        <option value="name" {% if sort_by == "name" %}selected{% endif %}>Name (A–Z)</option>
+    </select>
+    <button type="submit" class="btn-primary">Search</button>
+</form>
+
+<!-- Book Cards -->
+<div class="grid">
+    {% for book in books %}
+    <div class="card">
+        <h3>{{ book.name }}</h3>
+        <p>Author: {{ book.author }}</p>
+        <p>Publisher: {{ book.publisher }} ({{ book.publishing_yr }})</p>
+        <div class="footer">
+            <span class="price">₹{{ book.price }}</span>
+            <div>
+                <a href="{% url 'book_edit' book.id %}" class="btn btn-edit">Edit</a>
+                <a href="{% url 'book_delete' book.id %}" class="btn btn-del">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No books found. Click "+ Add Book" above to create one!</p>
+    {% endfor %}
+</div>
+{% endblock %}

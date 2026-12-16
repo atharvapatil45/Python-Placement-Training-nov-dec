@@ -1,0 +1,19 @@
+{% extends "BooksInfo/base.html" %}
+
+{% block content %}
+<div class="box form-stack">
+    <h2>Edit Book</h2>
+    <form method="POST" class="form-stack">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ book.name }}" required>
+        <input type="text" name="author" value="{{ book.author }}" required>
+        <input type="text" name="publisher" value="{{ book.publisher }}" required>
+        <input type="number" name="publishing_yr" value="{{ book.publishing_yr }}" required>
+        <input type="number" name="price" value="{{ book.price }}" required>
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn-primary">Update Book</button>
+            <a href="{% url 'book_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

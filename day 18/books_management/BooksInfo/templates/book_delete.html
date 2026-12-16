@@ -1,0 +1,13 @@
+{% extends "BooksInfo/base.html" %}
+
+{% block content %}
+<div class="box form-stack">
+    <h2>Delete Book</h2>
+    <p>Are you sure you want to delete <strong>"{{ book.name }}"</strong> by {{ book.author }}?</p>
+    <form method="POST" style="display: flex; gap: 10px; margin-top: 8px;">
+        {% csrf_token %}
+        <button type="submit" class="btn-del">Yes, Delete</button>
+        <a href="{% url 'book_list' %}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+{% endblock %}

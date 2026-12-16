@@ -1,0 +1,19 @@
+{% extends "BooksInfo/base.html" %}
+
+{% block content %}
+<div class="box form-stack">
+    <h2>+ Add New Book</h2>
+    <form method="POST" class="form-stack">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Book Name" required>
+        <input type="text" name="author" placeholder="Author Name" required>
+        <input type="text" name="publisher" placeholder="Publisher" required>
+        <input type="number" name="publishing_yr" placeholder="Publishing Year (e.g. 2024)" required>
+        <input type="number" name="price" placeholder="Price (₹)" required>
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn-primary">Save Book</button>
+            <a href="{% url 'book_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
