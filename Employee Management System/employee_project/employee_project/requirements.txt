@@ -1,4 +1,4 @@
-pip install django
-pip install djangorestframework
-pip install gunicorn
-pip install whitenoise
+Django 5.1
+djangorestframework
+gunicorn
+whitenoise
