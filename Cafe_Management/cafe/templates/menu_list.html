@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Menu · Cafe Management{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Menu</h1><p>{{ items|length }} item{{ items|length|pluralize }} shown</p></div>
+  <a class="btn btn-accent" href="{% url 'menu_create' %}">Add menu item</a>
+</div>
+
+<form method="get" class="filters">
+  <input type="text" name="q" value="{{ search_query }}" placeholder="Search name or description" aria-label="Search">
+  <select name="category" aria-label="Category">
+    <option value="">All categories</option>
+    {% for category in categories %}
+    <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="availability" aria-label="Availability">
+    <option value="">Any availability</option>
+    <option value="yes" {% if availability == 'yes' %}selected{% endif %}>Available</option>
+    <option value="no" {% if availability == 'no' %}selected{% endif %}>Unavailable</option>
+  </select>
+  <button type="submit">Filter</button>
+  {% if search_query or selected_category or availability %}<a class="btn" href="{% url 'menu_list' %}">Clear</a>{% endif %}
+</form>
+
+<div class="table-wrap">
+  <table>
+    <tr><th>Item</th><th>Category</th><th class="num">Price</th><th>Status</th><th>Actions</th></tr>
+    {% for item in items %}
+    <tr {% if not item.is_available %}class="unavailable"{% endif %}>
+      <td>{{ item.name }}{% if item.description %}<div class="muted" style="font-size:.875rem">{{ item.description }}</div>{% endif %}</td>
+      <td>{{ item.category.name }}</td>
+      <td class="num">&#8377;{{ item.price|floatformat:2 }}</td>
+      <td>{% if item.is_available %}<span class="badge badge-yes">Available</span>{% else %}<span class="badge badge-no">Unavailable</span>{% endif %}</td>
+      <td class="actions">
+        <form method="post" action="{% url 'menu_toggle' item.id %}">{% csrf_token %}
+          <button class="btn-small" type="submit">{% if item.is_available %}Mark unavailable{% else %}Mark available{% endif %}</button>
+        </form>
+        <a class="btn btn-small" href="{% url 'menu_update' item.id %}">Edit</a>
+        <a class="btn btn-small btn-danger" href="{% url 'menu_delete' item.id %}">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="empty">No menu items match. <a href="{% url 'menu_create' %}">Add one.</a></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

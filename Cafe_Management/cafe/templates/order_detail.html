@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} · Cafe Management{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Order #{{ order.id }}</h1><p>{{ order.customer_name }} &middot; {{ order.place }}</p></div>
+  <div class="actions">
+    <a class="btn" href="{% url 'order_update' order.id %}">Edit order</a>
+    <a class="btn btn-danger" href="{% url 'order_delete' order.id %}">Delete</a>
+  </div>
+</div>
+
+<div class="receipt-wrap">
+  <div class="receipt">
+    <h2>Cafe Management</h2>
+    <div class="meta">Order #{{ order.id }}<br>{{ order.created_at|date:"j M Y, g:i A" }}<br>{{ order.customer_name }} &middot; {{ order.place }}</div>
+    <hr>
+    {% for item in order.items.all %}
+    <div class="line"><span>{{ item.quantity }} x {{ item.menu_item.name }}</span><span>&#8377;{{ item.subtotal|floatformat:2 }}</span></div>
+    <div class="muted" style="padding-left:1.4rem;font-size:.82rem">@ &#8377;{{ item.unit_price|floatformat:2 }}</div>
+    {% endfor %}
+    <hr>
+    <div class="line total"><span>Total</span><span>&#8377;{{ order.total|floatformat:2 }}</span></div>
+    {% if order.notes %}<hr><div>Note: {{ order.notes }}</div>{% endif %}
+  </div>
+
+  <div class="card" style="flex:1;min-width:260px">
+    <h2>Status</h2>
+    <p><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></p>
+    <p class="muted">Move this order along:</p>
+    <div class="status-buttons">
+      {% for value, label in next_statuses %}
+      <form method="post" action="{% url 'order_status' order.id %}">{% csrf_token %}
+        <input type="hidden" name="status" value="{{ value }}">
+        <button type="submit" {% if value == 'PAID' %}class="primary"{% endif %}>{{ label }}</button>
+      </form>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<p><a href="{% url 'order_list' %}">Back to orders</a></p>
+{% endblock %}

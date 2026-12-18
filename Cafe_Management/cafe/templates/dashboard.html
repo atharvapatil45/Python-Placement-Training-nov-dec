@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Cafe Management{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Today at the cafe</h1><p>{% now "l, j F Y" %}</p></div>
+</div>
+
+<div class="stats">
+  <div class="stat warn"><span class="label">Open orders</span><span class="value">{{ open_orders }}</span></div>
+  <div class="stat"><span class="label">Orders today</span><span class="value">{{ orders_today }}</span></div>
+  <div class="stat"><span class="label">Paid today</span><span class="value">&#8377;{{ revenue_today|floatformat:2 }}</span></div>
+  <div class="stat"><span class="label">All-time paid</span><span class="value">&#8377;{{ revenue_total|floatformat:2 }}</span></div>
+  <div class="stat"><span class="label">Menu items</span><span class="value">{{ available_count }}<span class="muted" style="font-size:1rem"> of {{ menu_count }} available</span></span></div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="page-head"><h2>Latest orders</h2><a href="{% url 'order_list' %}">All orders</a></div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>#</th><th>Customer</th><th>Where</th><th>Status</th><th class="num">Total</th></tr>
+        {% for order in recent_orders %}
+        <tr>
+          <td><a href="{% url 'order_detail' order.id %}">{{ order.id }}</a></td>
+          <td>{{ order.customer_name }}</td>
+          <td>{{ order.place }}</td>
+          <td><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td class="num">&#8377;{{ order.total|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="empty">No orders yet. <a href="{% url 'order_create' %}">Take the first one.</a></td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+  <div>
+    <h2>Best sellers</h2>
+    <div class="table-wrap">
+      <table>
+        {% for row in top_items %}
+        <tr><td>{{ row.menu_item__name }}</td><td class="num">{{ row.sold }} sold</td></tr>
+        {% empty %}
+        <tr><td class="empty">Sales will show up here.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

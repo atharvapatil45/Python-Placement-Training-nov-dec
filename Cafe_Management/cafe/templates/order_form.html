@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} · Cafe Management{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ title }}</h1></div>
+<form method="post">
+  {% csrf_token %}
+  <div class="card">
+    <h2>Customer</h2>
+    {{ form.as_p }}
+  </div>
+
+  <div class="card">
+    <h2>Items</h2>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}
+    <ul class="errorlist">{% for error in formset.non_form_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="muted">Pick up to {{ formset.forms|length }} items. Leave unused rows empty.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Item</th><th>Quantity</th>{% if editing %}<th>Remove</th>{% endif %}</tr>
+        {% for f in formset %}
+        <tr>
+          <td>{% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}{{ f.menu_item.errors }}{{ f.menu_item }}</td>
+          <td>{{ f.quantity.errors }}{{ f.quantity }}</td>
+          {% if editing %}<td>{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td>{% endif %}
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <button class="primary" type="submit">Save order</button>
+  <a class="btn" href="{% url 'order_list' %}">Cancel</a>
+</form>
+{% endblock %}
